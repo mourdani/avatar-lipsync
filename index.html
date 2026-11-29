@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>VRM Lip-Sync Demo</title>
+    <meta name="description" content="A 3D VRM avatar whose mouth is driven by real audio analysis, in the browser." />
+  </head>
+  <body>
+    <div id="stage" aria-hidden="true"></div>
+    <div id="boot" class="boot">
+      <div class="boot__spinner"></div>
+      <p id="boot-text">Loading avatar…</p>
+    </div>
+
+    <header class="brand">
+      <span class="brand__dot"></span>
+      <span class="brand__name">clay avatar · lip sync</span>
+      <span class="brand__sep">/</span>
+      <span class="brand__engine">wlipSync MFCC · language independent</span>
+    </header>
+
+    <main class="panel" id="panel">
+      <div class="panel__status">
+        <span id="status" class="status" data-state="idle">idle</span>
+        <span id="meter" class="meter" title="input loudness"><i></i></span>
+        <span id="fps" class="fps">– fps</span>
+      </div>
+
+      <div class="panel__actions">
+        <button id="play" class="btn btn--primary" type="button">
+          <span class="btn__icon">▶</span> Sample voice
+        </button>
+        <button id="mic" class="btn" type="button">
+          <span class="btn__icon">◉</span> Microphone
+        </button>
+        <label class="btn btn--ghost" for="file">
+          <span class="btn__icon">↑</span> Your clip
+          <input id="file" type="file" accept="audio/*" hidden />
+        </label>
+      </div>
+
+      <div class="visemes" id="visemes" aria-hidden="true">
+        <div class="viseme"><span class="viseme__label">AA</span><i data-viseme="aa"></i></div>
+        <div class="viseme"><span class="viseme__label">IH</span><i data-viseme="ih"></i></div>
+        <div class="viseme"><span class="viseme__label">OU</span><i data-viseme="ou"></i></div>
+        <div class="viseme"><span class="viseme__label">EE</span><i data-viseme="ee"></i></div>
+        <div class="viseme"><span class="viseme__label">OH</span><i data-viseme="oh"></i></div>
+      </div>
+
+      <p class="panel__hint">Drop an audio file anywhere, or press <kbd>space</kbd> to play the sample.</p>
+    </main>
+
+    <div id="dropzone" class="dropzone" aria-hidden="true"><span>Drop an audio file</span></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
