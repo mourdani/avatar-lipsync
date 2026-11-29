@@ -1,5 +1,7 @@
 # Talking avatar — clay edition
 
+**Live: https://mourdani.github.io/avatar-lipsync/**
+
 A stylized clay character in the browser whose mouth is driven by real audio
 analysis — a file, a microphone, or any `MediaStream` (a TTS voice agent, a
 WebRTC call). No GPU, no server, no API key: the MFCC classifier runs in an
@@ -138,7 +140,12 @@ BASE_PATH=/avatar-lipsync/ npm run build       # GitHub Pages project site
 ```
 
 Deploy target: GitHub Pages, branch `gh-pages` (HTTPS matters — the AudioWorklet
-needs a secure context, so a plain-HTTP host would break lip sync).
+needs a secure context, so a plain-HTTP host would break lip sync). `scripts/deploy-pages.sh`
+does the whole thing: create repo → push `main` → build → force-push `dist` to
+`gh-pages` → enable Pages.
+
+The published build drops `public/models/` (the 10.7 MB VRM sample), so
+`?avatar=vrm` only works when you run the project locally.
 
 ## Credits and licences
 

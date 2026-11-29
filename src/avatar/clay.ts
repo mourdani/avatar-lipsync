@@ -175,7 +175,7 @@ export class ClayAvatar {
 
     // Arms: upper arm drops, forearm reaches forward onto the desk.
     for (const side of [-1, 1] as const) {
-      const shoulder = new THREE.Vector3(side * 0.176, 0.75, 0.02);
+      const shoulder = new THREE.Vector3(side * 0.168, 0.742, 0.02);
       const elbow = new THREE.Vector3(side * 0.252, 0.42, 0.15);
       const wrist = new THREE.Vector3(side * 0.208, 0.33, 0.445);
 
@@ -185,8 +185,8 @@ export class ClayAvatar {
       cuff.position.copy(wrist);
       this.chest.add(cuff);
       for (const [pos, radius] of [
-        [shoulder, 0.056],
-        [elbow, 0.055],
+        [shoulder, 0.05],
+        [elbow, 0.052],
       ] as const) {
         const joint = new THREE.Mesh(new THREE.SphereGeometry(radius, 18, 14), mats.sweater);
         joint.position.copy(pos);
